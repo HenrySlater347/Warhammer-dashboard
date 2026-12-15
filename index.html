@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>40k Team Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="viz-root">
+  <header class="top">
+    <div>
+      <h1 id="team-name">40k Team Dashboard</h1>
+      <p class="sub" id="source-line">Loading data…</p>
+    </div>
+    <button type="button" class="btn" id="open-roster">Edit roster</button>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filters">
+    <label>Person
+      <select id="f-person"></select>
+    </label>
+    <label>Faction
+      <select id="f-faction"></select>
+    </label>
+    <div class="seg" role="radiogroup" aria-label="Date range" id="f-range">
+      <button type="button" data-range="all" aria-pressed="true">Since January</button>
+      <button type="button" data-range="12" aria-pressed="false">Last 12 weeks</button>
+      <button type="button" data-range="4" aria-pressed="false">Last 4 weeks</button>
+    </div>
+  </div>
+
+  <main id="main"></main>
+
+  <footer class="foot">
+    <span id="built"></span>
+    Win rate counts a draw as half a win. Mirror matches are left out of faction win rates.
+  </footer>
+
+<dialog id="roster">
+  <form method="dialog" class="roster-form">
+    <h2>Team roster</h2>
+    <p class="sub">Assign each person to one or more factions. Add their BCP name (as it appears on BCP) to show their own games once the data is rebuilt. Changes are saved in this browser. Download <code>team.json</code> and commit it to the repo to share them with the team.</p>
+    <label class="team-name-field">Team name <input id="r-team" type="text"></label>
+    <table class="roster-table">
+      <thead><tr><th>Name</th><th>BCP name</th><th>Factions</th><th></th></tr></thead>
+      <tbody id="r-body"></tbody>
+    </table>
+    <div class="roster-actions">
+      <button type="button" class="btn" id="r-add">Add person</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn" id="r-reset">Reset to team.json</button>
+      <button type="button" class="btn" id="r-download">Download team.json</button>
+      <button type="submit" class="btn primary" id="r-save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "team_name": "My 40k Team",
+  "members": [
+    { "name": "Example Player", "bcp_name": "", "factions": ["Necrons"] }
+  ]
+}
